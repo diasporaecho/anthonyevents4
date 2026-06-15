@@ -1,0 +1,143 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Spain, Morocco &amp; Madeira — Anthony Durham</title><link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<style>
+/* ============================================================
+   trip.css — BOLD CINEMATIC system for all sub-pages
+   Gold-on-black, Anton display, full-bleed hero art.
+============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+:root{
+  --bg:#0B0908;--bg2:#13100C;--card:#181410;--text:#F6F1E8;--dim:#B9AE9C;--faint:#6E6557;
+  --gold:#E6B24C;--gold2:#F4CE74;--line:rgba(246,241,232,.12);
+  --disp:"Anton",Impact,sans-serif;--body:"Hanken Grotesk",system-ui,sans-serif;--mono:"Space Mono",monospace;
+  --maxw:1120px;--gutter:clamp(20px,5vw,64px);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+a{color:inherit;text-decoration:none;}
+::selection{background:var(--gold);color:#000;}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
+.wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--gutter);}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);}
+
+.bar{position:fixed;top:0;left:0;right:0;z-index:60;transition:background .4s,border-color .4s;border-bottom:1px solid transparent;}
+.bar.solid,.bar{background:rgba(11,9,8,.7);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);}
+.bar-in{display:flex;align-items:center;justify-content:space-between;height:62px;}
+.back{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);display:inline-flex;gap:8px;align-items:center;transition:color .25s,gap .3s;}
+.back:hover{color:var(--gold);gap:11px;}
+.bar .mark{font-family:var(--disp);font-size:20px;letter-spacing:.04em;text-transform:uppercase;}
+.bar .mark span{color:var(--gold);}
+
+/* CINEMATIC HERO */
+.hero{position:relative;min-height:88vh;min-height:88svh;overflow:hidden;
+  background:radial-gradient(60% 70% at 75% 20%,rgba(230,178,76,.18),transparent 60%),radial-gradient(50% 60% at 15% 90%,rgba(196,90,60,.16),transparent 60%),var(--bg);}
+.hero::before{display:none;}
+.band{position:absolute!important;inset:0!important;z-index:0;height:auto!important;margin:0!important;padding:0!important;background-size:cover;background-position:center;animation:kb 20s ease-in-out infinite alternate;}
+@keyframes kb{0%{transform:scale(1.05);}100%{transform:scale(1.16);}}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(8,6,5,.94) 3%,rgba(8,6,5,.25) 48%,rgba(8,6,5,.5));}
+.band .place{display:none;}
+.hero-in{position:relative;z-index:2;min-height:88vh;display:flex;flex-direction:column;justify-content:flex-end;width:100%;max-width:var(--maxw);margin:0 auto;padding-block:96px clamp(40px,8vh,90px);}
+.hero-in>*:not(.band){position:relative;z-index:1;}
+.meta-line{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;display:flex;flex-wrap:wrap;gap:8px 16px;border:none!important;padding:0!important;}
+.meta-line .up,.meta-line .done{color:var(--gold);}
+.hero h1{font-family:var(--disp);font-weight:400;font-size:clamp(2.8rem,9.5vw,6.5rem);line-height:.86;letter-spacing:.01em;text-transform:uppercase;}
+.hero h1 em{font-style:normal;color:var(--gold);}
+.hero .lede{margin-top:22px;max-width:600px;color:var(--dim);font-size:clamp(1.02rem,2.2vw,1.22rem);}
+.spine{display:flex;flex-wrap:wrap;align-items:center;gap:8px 6px;font-family:var(--mono);font-size:13px;color:var(--text);margin-top:26px;padding:16px 0 0;border-top:1px solid var(--line);border-bottom:none;}
+.spine .stop{position:relative;padding-left:14px;white-space:nowrap;}
+.spine .stop::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:6px;height:6px;border-radius:50%;background:var(--gold);}
+.spine .stop.opt{color:var(--dim);}.spine .stop.opt::before{background:transparent;border:1px solid var(--dim);}
+.spine .arrow{color:var(--gold);}
+
+.sec{padding-top:clamp(54px,9vh,110px);}
+.sec>.eyebrow{display:block;margin-bottom:12px;}
+.sec h2{font-family:var(--disp);font-weight:400;font-size:clamp(2rem,6vw,3.6rem);text-transform:uppercase;line-height:.92;letter-spacing:.01em;margin-bottom:34px;}
+
+/* leftover facts (if any) */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border:1px solid var(--line);}
+.facts div{padding:18px 20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);}
+.facts .k{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:7px;}
+.facts .v{font-size:14.5px;color:var(--text);}.facts .v small{display:block;color:var(--dim);font-size:12px;margin-top:3px;}
+
+/* itinerary */
+.legs{position:relative;}
+.legs::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:1px;background:linear-gradient(var(--gold),var(--line));}
+.leg{position:relative;padding:0 0 40px 40px;}
+.leg::before{content:"";position:absolute;left:0;top:8px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:2px solid var(--gold);}
+.leg.opt::before{border-color:var(--faint);}
+.leg:last-child{padding-bottom:0;}
+.leg .lmeta{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:6px;}
+.leg .lmeta b{color:var(--gold);font-weight:400;}.leg .lmeta .opttag{color:var(--faint);}
+.leg h3{font-family:var(--disp);font-weight:400;font-size:clamp(1.7rem,4vw,2.4rem);text-transform:uppercase;line-height:.95;margin-bottom:12px;}
+.leg p{color:var(--dim);font-size:15.5px;max-width:620px;margin-bottom:14px;}
+.tags{display:flex;flex-wrap:wrap;gap:8px;}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);border:1px solid var(--line);border-radius:100px;padding:6px 12px;}
+
+.hl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;}
+.hl{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:24px;transition:transform .35s,border-color .35s;}
+.hl:hover{transform:translateY(-5px);border-color:rgba(230,178,76,.5);}
+.hl .n{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--gold);}
+.hl h4{font-family:var(--disp);font-weight:400;font-size:1.5rem;text-transform:uppercase;line-height:.98;margin:10px 0 8px;}
+.hl p{color:var(--dim);font-size:14.5px;}
+
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));grid-auto-rows:180px;gap:12px;}
+.gal .tile{position:relative;border:1px solid var(--line);border-radius:3px;background-size:cover;background-position:center;overflow:hidden;}
+.gal .tile.big{grid-column:span 2;grid-row:span 2;}
+.gal .tile::after{content:attr(data-cap);position:absolute;left:12px;bottom:10px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(246,241,232,.75);}
+@media(max-width:520px){.gal .tile.big{grid-column:span 2;}}
+.swap-note{font-family:var(--mono);font-size:11px;color:var(--faint);margin-top:14px;letter-spacing:.04em;}
+.swap-note span{color:var(--dim);}
+
+.know{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));border:1px solid var(--line);border-radius:4px;overflow:hidden;}
+.know div{padding:22px;border-right:1px solid var(--line);}
+.know div:last-child{border-right:none;}
+.know .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+.know .v{font-size:15px;color:var(--text);}
+
+.loglist{display:flex;flex-direction:column;border-top:1px solid var(--line);}
+.logrow{position:relative;display:grid;grid-template-columns:130px 1fr auto;gap:18px;align-items:center;padding:26px 4px;border-bottom:1px solid var(--line);transition:padding-left .3s,background .25s;}
+.logrow:hover{padding-left:12px;background:rgba(246,241,232,.02);}
+.logrow .date{font-family:var(--mono);font-size:12.5px;color:var(--gold);letter-spacing:.04em;}
+.logrow .what h4{font-family:var(--disp);font-weight:400;font-size:clamp(1.5rem,4vw,2.2rem);text-transform:uppercase;line-height:.96;}
+.logrow .what .venue{font-family:var(--mono);font-size:12px;color:var(--dim);margin-top:7px;}
+.logrow .what .note{font-size:14px;color:var(--faint);margin-top:6px;}
+.logrow .chip{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#0B0908;background:var(--gold);border-radius:100px;padding:6px 12px;white-space:nowrap;height:fit-content;}
+.logrow .chip.done,.logrow .chip.plan{background:transparent;color:var(--gold);border:1px solid var(--gold);}
+@media(max-width:560px){.logrow{grid-template-columns:1fr auto;}.logrow .date{grid-column:1/-1;}}
+
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px;}
+.mcard{position:relative;height:300px;border:1px solid var(--line);border-radius:4px;overflow:hidden;display:flex;align-items:flex-end;}
+.mcard .mimg{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .6s;}
+.mcard:hover .mimg{transform:scale(1.07);}
+.mcard::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(8,6,5,.92),transparent 60%);}
+.mcard .mchip{position:absolute;top:14px;right:14px;z-index:2;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:100px;background:var(--gold);color:#0B0908;}
+.mcard .mchip.plan{background:transparent;color:var(--gold);border:1px solid var(--gold);}
+.mcard .mbody{position:relative;z-index:2;padding:22px;}
+.mcard .mcity{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+.mcard h4{font-family:var(--disp);font-weight:400;font-size:1.7rem;text-transform:uppercase;line-height:.96;margin-bottom:8px;}
+.mcard p{font-size:14px;color:var(--dim);}
+
+.foot{border-top:1px solid var(--line);background:var(--bg2);padding-block:46px;margin-top:clamp(60px,10vh,120px);}
+.foot-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:22px;align-items:center;}
+.foot .back{font-size:13px;}
+.foot p{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--faint);text-transform:uppercase;}
+.reveal{opacity:0;transform:translateY(28px);}
+.reveal.in{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}.reveal{opacity:1!important;transform:none!important;}}
+
+.cd-label{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-top:28px;margin-bottom:10px;}
+.countdown{display:flex;gap:clamp(16px,4vw,34px);}
+.countdown .u b{font-family:var(--disp);font-weight:400;font-size:clamp(2rem,6.5vw,3.6rem);color:var(--text);line-height:1;display:block;}
+.countdown .u span{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-top:7px;display:block;}
+.cc-list{border-top:1px solid var(--line);}
+.cc-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;padding:18px 0;border-bottom:1px solid var(--line);}
+.cc-row .flag{font-size:24px;line-height:1;}
+.cc-row .country{font-family:var(--disp);font-weight:400;font-size:clamp(1.3rem,3.5vw,1.9rem);text-transform:uppercase;}
+.cc-row .cities{font-family:var(--mono);font-size:12.5px;color:var(--dim);letter-spacing:.03em;margin-left:auto;}
+@media(max-width:520px){.cc-row .cities{margin-left:0;width:100%;}}
+
+</style></head><body>
+<header class="bar"><div class="wrap bar-in"><a class="back" href="../index.html">← All Journeys</a><div class="mark">Anthony<span>.</span>Durham</div></div></header><section class="hero"><div class="wrap hero-in"><div class="band" style="background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAwIDcwMCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ieE1pZFlNaWQgc2xpY2UiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJza3kiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjN2EzZjU0Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC41IiBzdG9wLWNvbG9yPSIjYzQ3YTNlIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2U2YjM1YSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjEwMDAiIGhlaWdodD0iNzAwIiBmaWxsPSJ1cmwoI3NreSkiLz4KICA8Y2lyY2xlIGN4PSI3NjAiIGN5PSIzODAiIHI9IjYwIiBmaWxsPSIjZjZkNDg4IiBvcGFjaXR5PSIwLjkiLz4KICA8IS0tIFNhZ3JhZGEtc3R5bGUgc3BpcmVzIC0tPgogIDxnIGZpbGw9IiMxYTEyMGIiPgogICAgPHBvbHlnb24gcG9pbnRzPSIzODAsNTAwIDQwMCwxNTAgNDIwLDUwMCIvPgogICAgPHBvbHlnb24gcG9pbnRzPSI0MzAsNTAwIDQ1MCwxMjAgNDcwLDUwMCIvPgogICAgPHBvbHlnb24gcG9pbnRzPSI0ODAsNTAwIDUwMCwxODAgNTIwLDUwMCIvPgogICAgPHBvbHlnb24gcG9pbnRzPSI1MjgsNTAwIDU0OCwxNTAgNTY4LDUwMCIvPgogICAgPHBvbHlnb24gcG9pbnRzPSIzMzUsNTAwIDM1MiwyNTAgMzY5LDUwMCIvPgogICAgPHBvbHlnb24gcG9pbnRzPSI1NzUsNTAwIDU5MiwyNTAgNjA5LDUwMCIvPgogICAgPCEtLSBzcGlyZSB0aXBzIC0tPgogICAgPGNpcmNsZSBjeD0iNDAwIiBjeT0iMTUwIiByPSI4Ii8+PGNpcmNsZSBjeD0iNDUwIiBjeT0iMTIwIiByPSI5Ii8+CiAgICA8Y2lyY2xlIGN4PSI1MDAiIGN5PSIxODAiIHI9IjgiLz48Y2lyY2xlIGN4PSI1NDgiIGN5PSIxNTAiIHI9IjgiLz4KICAgIDwhLS0gY2l0eSBiYXNlIC0tPgogICAgPHJlY3QgeD0iMCIgeT0iNDcwIiB3aWR0aD0iMTAwMCIgaGVpZ2h0PSIzMCIvPgogICAgPHJlY3QgeD0iNjAiIHk9IjQzMCIgd2lkdGg9IjgwIiBoZWlnaHQ9IjcwIi8+CiAgICA8cmVjdCB4PSIxNjAiIHk9IjQ0NSIgd2lkdGg9IjExMCIgaGVpZ2h0PSI1NSIvPgogICAgPHJlY3QgeD0iNzAwIiB5PSI0MzgiIHdpZHRoPSI5MCIgaGVpZ2h0PSI2MiIvPgogICAgPHJlY3QgeD0iODEwIiB5PSI0NTAiIHdpZHRoPSIxMzAiIGhlaWdodD0iNTAiLz4KICA8L2c+CiAgPHJlY3QgeT0iNTAwIiB3aWR0aD0iMTAwMCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiMyNDFhMTIiLz4KPC9zdmc+Cg==')"></div><div class="meta-line"><span class="up">● Booked</span><span>🇵🇹 Madeira · 🇲🇦 Morocco · 🇪🇸 Spain</span><span>Sep 13 – 25 · 13 days</span></div><h1>Spain, Morocco<br>&amp; <em>Madeira</em></h1><p class="lede">An Atlantic-rim run in one September — Madeira's cliffs, Morocco's medinas, and Spain's two great cities.</p><div class="spine"><span class="stop">Funchal</span><span class="arrow">→</span><span class="stop">Casablanca</span><span class="arrow">→</span><span class="stop">Marrakech</span><span class="arrow">→</span><span class="stop">Madrid</span><span class="arrow">→</span><span class="stop">Barcelona</span></div><div class="cd-label">Countdown to departure</div><div class="countdown" data-countdown="2026-09-13T00:00:00"><div class="u"><b class="d">–</b><span>Days</span></div><div class="u"><b class="h">–</b><span>Hrs</span></div><div class="u"><b class="m">–</b><span>Min</span></div><div class="u"><b class="s">–</b><span>Sec</span></div></div></div></section><section class="sec wrap reveal"><span class="eyebrow">Where</span><h2>Countries &amp; Cities</h2><div class="cc-list"><div class="cc-row"><span class="flag">🇵🇹</span><span class="country">Portugal</span><span class="cities">Funchal · Madeira</span></div><div class="cc-row"><span class="flag">🇲🇦</span><span class="country">Morocco</span><span class="cities">Casablanca · Marrakech</span></div><div class="cc-row"><span class="flag">🇪🇸</span><span class="country">Spain</span><span class="cities">Madrid · Barcelona</span></div></div></section><section class="sec wrap reveal"><span class="eyebrow">The Route</span><h2>Leg by leg</h2><div class="legs"><div class="leg"><div class="lmeta">🇵🇹 Madeira, Portugal · 3 nights</div><h3>Funchal</h3><p>The Atlantic-island opener — Funchal's old town, levada walks above the clouds, and the sea cliffs and ocean pools of the north coast.</p><div class="tags"><span class="tag">Levadas</span><span class="tag">Funchal</span><span class="tag">Atlantic</span></div></div><div class="leg"><div class="lmeta">🇲🇦 Morocco · 2 nights</div><h3>Casablanca</h3><p>Into Morocco at the coast — the Hassan II Mosque rising over the ocean, art-deco boulevards, and the Atlantic medina.</p><div class="tags"><span class="tag">Hassan II</span><span class="tag">Coast</span><span class="tag">Medina</span></div></div><div class="leg"><div class="lmeta">🇲🇦 Morocco · 3 nights</div><h3>Marrakech</h3><p>The red city — souks and a riad courtyard, Jemaa el-Fnaa at dusk, and the Atlas on the horizon.</p><div class="tags"><span class="tag">Souks</span><span class="tag">Riad</span><span class="tag">Jemaa el-Fnaa</span></div></div><div class="leg"><div class="lmeta">🇪🇸 Spain · 3 nights</div><h3>Madrid</h3><p>Spain's grand capital — the Prado, the plazas, late tapas, and a statelier rhythm before the coast.</p><div class="tags"><span class="tag">Prado</span><span class="tag">Plazas</span><span class="tag">Tapas</span></div></div><div class="leg"><div class="lmeta">🇪🇸 Spain · 4 nights</div><h3>Barcelona</h3><p>The finale — Gaudí and the Gothic Quarter, rooftop sundowners, late-night food, and the Mediterranean to close.</p><div class="tags"><span class="tag">Gaudí</span><span class="tag">Rooftops</span><span class="tag">Beach</span></div></div></div></section><section class="sec wrap reveal"><span class="eyebrow">Marquee Moments</span><h2>The ones I'll chase</h2><div class="hl-grid"><div class="hl"><div class="n">01</div><h4>Hassan II Mosque</h4><p>Casablanca's giant on the Atlantic — minaret over open water at golden hour.</p></div><div class="hl"><div class="n">02</div><h4>Jemaa el-Fnaa</h4><p>Marrakech's great square at dusk — smoke, drums, lanterns, the whole city out.</p></div><div class="hl"><div class="n">03</div><h4>Gaudí After Dark</h4><p>Barcelona rooftops and the Sagrada Família lit, the city just getting started.</p></div><div class="hl"><div class="n">04</div><h4>Madeira's Levadas</h4><p>Cliff-edge water trails through laurel forest, the ocean far below.</p></div></div></section><section class="sec wrap reveal"><span class="eyebrow">Gallery</span><h2>Frames from the road</h2><div class="gal"><div class="tile big" data-cap="Funchal" style="background-image:linear-gradient(135deg,#1d5560,#123034);"></div><div class="tile" data-cap="Casablanca" style="background-image:linear-gradient(135deg,#8a4a2c,#3a1f14);"></div><div class="tile" data-cap="Marrakech" style="background-image:linear-gradient(135deg,#8a4a2c,#7a5a1e);"></div><div class="tile" data-cap="Madrid" style="background-image:linear-gradient(135deg,#5a2c6b,#7a5a1e);"></div><div class="tile" data-cap="Barcelona" style="background-image:linear-gradient(135deg,#7a5a1e,#163448);"></div></div><p class="swap-note">Swap each tile for a photo: <span>background-image:url('./img/your-photo.jpg')</span></p></section><section class="sec wrap reveal"><span class="eyebrow">Good to Know</span><h2>The shape of it</h2><div class="know"><div><div class="k">When</div><div class="v">September — warm, lively, shoulder-season ease.</div></div><div><div class="k">Countries</div><div class="v">Portugal · Morocco · Spain — three in one.</div></div><div><div class="k">Arc</div><div class="v">Island → medina → cities, a steady build.</div></div><div><div class="k">Ends</div><div class="v">Barcelona, flying home Sep 25.</div></div></div></section><footer class="foot"><div class="wrap foot-in"><a class="back" href="../index.html">← Back to all journeys</a><p>© 2026 Anthony Durham · ½ Man, ½ Amazing</p></div></footer>
+<script>const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));</script>
+<script>function cd(){document.querySelectorAll("[data-countdown]").forEach(function(el){var t=new Date(el.getAttribute("data-countdown")).getTime()-Date.now();if(t<0)t=0;var d=Math.floor(t/864e5),h=Math.floor(t/36e5)%24,m=Math.floor(t/6e4)%60,s=Math.floor(t/1e3)%60;var q=function(c){return el.querySelector(c);};if(q(".d"))q(".d").textContent=d;if(q(".h"))q(".h").textContent=h;if(q(".m"))q(".m").textContent=m;if(q(".s"))q(".s").textContent=s;});}cd();setInterval(cd,1000);</script></body></html>

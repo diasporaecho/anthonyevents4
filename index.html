@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Anthony Durham — ½ Man, ½ Amazing</title>
+<meta name="description" content="Solo travels around the world. Bold journeys, big nights, heritage along the way." />
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#0B0908;--bg2:#13100C;--card:#181410;--text:#F6F1E8;--dim:#B9AE9C;--faint:#6E6557;
+  --gold:#E6B24C;--gold2:#F4CE74;--line:rgba(246,241,232,.12);
+  --disp:"Anton",Impact,sans-serif;--body:"Hanken Grotesk",system-ui,sans-serif;--mono:"Space Mono",monospace;
+  --maxw:1280px;--gutter:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+a{color:inherit;text-decoration:none;}
+::selection{background:var(--gold);color:#000;}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
+.wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--gutter);}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:60;transition:background .4s,border-color .4s,backdrop-filter .4s;border-bottom:1px solid transparent;}
+.nav.scrolled{background:rgba(11,9,8,.82);backdrop-filter:blur(12px);border-color:var(--line);}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:66px;}
+.brand{font-family:var(--disp);font-size:22px;letter-spacing:.04em;text-transform:uppercase;}
+.brand span{color:var(--gold);}
+.nav-links{display:flex;gap:28px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);}
+.nav-links a{transition:color .25s;}.nav-links a:hover{color:var(--gold);}
+@media(max-width:640px){.nav-links{display:none;}}
+
+/* HERO */
+.hero{position:relative;height:100vh;height:100svh;min-height:600px;display:flex;align-items:center;overflow:hidden;}
+.hero-bg{position:absolute;inset:-20%;z-index:0;
+  background:
+    radial-gradient(50% 60% at 20% 25%, rgba(230,178,76,.42), transparent 60%),
+    radial-gradient(55% 65% at 85% 35%, rgba(196,90,60,.40), transparent 62%),
+    radial-gradient(60% 70% at 60% 95%, rgba(120,70,160,.34), transparent 60%),
+    radial-gradient(50% 60% at 10% 90%, rgba(40,110,140,.32), transparent 60%),
+    #0B0908;
+  filter:saturate(1.1);animation:drift 22s ease-in-out infinite alternate;}
+@keyframes drift{0%{transform:translate3d(0,0,0) scale(1.05);}100%{transform:translate3d(-3%,-2%,0) scale(1.15);}}
+.hero-grain{position:absolute;inset:0;z-index:1;opacity:.5;mix-blend-mode:overlay;
+  background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 3px);}
+.hero-content{position:relative;z-index:2;}
+.hero .kicker{display:block;margin-bottom:24px;opacity:0;transform:translateY(20px);animation:up .9s .15s forwards;}
+.hero h1{font-family:var(--disp);font-size:clamp(4rem,18vw,15rem);line-height:.82;letter-spacing:.01em;text-transform:uppercase;
+  opacity:0;transform:translateY(30px);animation:up 1s .3s forwards;}
+.hero h1 .l2{color:var(--gold);}
+.hero .tag{margin-top:26px;max-width:520px;font-size:clamp(1.05rem,2.4vw,1.35rem);color:var(--dim);
+  opacity:0;transform:translateY(20px);animation:up .9s .55s forwards;}
+@keyframes up{to{opacity:1;transform:none;}}
+.scroll-cue{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:2;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);display:flex;flex-direction:column;align-items:center;gap:8px;}
+.scroll-cue span{font-size:16px;animation:bob 1.6s ease-in-out infinite;}
+@keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(6px);}}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-block:1px solid var(--line);}
+.stats div{background:var(--bg);padding:clamp(28px,5vw,56px) clamp(16px,3vw,40px);text-align:center;}
+.stats b{font-family:var(--disp);font-size:clamp(3rem,8vw,6rem);line-height:1;color:var(--gold);display:block;}
+.stats span{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-top:10px;display:block;}
+@media(max-width:680px){.stats{grid-template-columns:repeat(2,1fr);}}
+
+/* SECTION INTRO */
+.intro{padding:clamp(70px,12vh,150px) 0 clamp(30px,5vh,50px);}
+.intro h2{font-family:var(--disp);font-size:clamp(2.6rem,9vw,7rem);line-height:.9;text-transform:uppercase;margin-top:14px;}
+.intro h2 em{font-style:normal;color:var(--gold);}
+
+/* JOURNEY PANELS — full screen cinematic */
+.panel{position:relative;display:block;height:100vh;height:100svh;min-height:560px;overflow:hidden;}
+.panel-bg{position:absolute;inset:-8%;z-index:0;background-size:cover;background-position:center;will-change:transform;animation:kb 18s ease-in-out infinite alternate;}
+@keyframes kb{0%{transform:scale(1.04);}100%{transform:scale(1.16);}}
+.scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(8,6,5,.92) 4%,rgba(8,6,5,.25) 45%,rgba(8,6,5,.55));}
+.panel-inner{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:clamp(28px,6vw,90px) var(--gutter);max-width:var(--maxw);margin:0 auto;}
+.panel .pn{font-family:var(--mono);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);}
+.panel h3{font-family:var(--disp);font-size:clamp(3.5rem,15vw,11rem);line-height:.84;text-transform:uppercase;margin:14px 0 0;letter-spacing:.01em;}
+.panel .route{display:flex;flex-wrap:wrap;gap:6px 4px;align-items:center;font-family:var(--mono);font-size:13px;color:var(--text);margin:18px 0;}
+.panel .route .s{position:relative;padding-left:15px;}
+.panel .route .s::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:6px;height:6px;border-radius:50%;background:var(--gold);}
+.panel .route .s.opt{color:var(--dim);}.panel .route .s.opt::before{background:transparent;border:1px solid var(--dim);}
+.panel .route .a{color:var(--gold);}
+.panel .blurb{max-width:520px;color:var(--dim);font-size:clamp(1rem,2vw,1.18rem);margin-bottom:22px;}
+.panel .cta{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#0B0908;background:var(--gold);padding:14px 22px;border-radius:2px;transition:gap .3s,background .3s;}
+.panel:hover .cta{gap:16px;background:var(--gold2);}
+
+/* RADAR */
+.radar{padding:clamp(60px,10vh,120px) 0;}
+.radar h3{font-family:var(--disp);font-size:clamp(2rem,6vw,4rem);text-transform:uppercase;margin-bottom:10px;}
+.radar p{color:var(--dim);margin-bottom:24px;max-width:560px;}
+.radar .chips{display:flex;flex-wrap:wrap;gap:12px;}
+.radar .rchip{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--dim);border:1px solid var(--line);border-radius:100px;padding:11px 18px;transition:border-color .3s,color .3s;}
+.radar .rchip:hover{border-color:var(--gold);color:var(--text);}
+.radar .rchip b{color:var(--gold);font-weight:400;}
+
+/* CONCERTS */
+.concerts{background:var(--bg2);border-block:1px solid var(--line);padding:clamp(60px,10vh,120px) 0;}
+.concerts h2{font-family:var(--disp);font-size:clamp(2.6rem,9vw,7rem);text-transform:uppercase;line-height:.9;margin:14px 0 40px;}
+.crow{position:relative;display:grid;grid-template-columns:120px 1fr auto;gap:20px;align-items:center;padding:26px 0;border-top:1px solid var(--line);transition:padding-left .3s;}
+.crow:last-child{border-bottom:1px solid var(--line);}
+.crow:hover{padding-left:14px;}
+.crow .date{font-family:var(--mono);font-size:12.5px;color:var(--gold);letter-spacing:.04em;}
+.crow h4{font-family:var(--disp);font-size:clamp(1.6rem,4.5vw,3rem);text-transform:uppercase;line-height:.95;}
+.crow .venue{font-family:var(--mono);font-size:12px;color:var(--dim);margin-top:8px;}
+.crow .chip{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#0B0908;background:var(--gold);padding:6px 12px;border-radius:100px;white-space:nowrap;}
+@media(max-width:600px){.crow{grid-template-columns:1fr auto;}.crow .date{grid-column:1/-1;}}
+.viewall{display:inline-flex;gap:10px;align-items:center;margin-top:34px;font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);transition:gap .3s;}.viewall:hover{gap:15px;}
+
+/* MUSEUMS */
+.museums{padding:clamp(60px,10vh,120px) 0;}
+.museums h2{font-family:var(--disp);font-size:clamp(2.6rem,9vw,7rem);text-transform:uppercase;line-height:.9;margin:14px 0 40px;}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;}
+.mcard{position:relative;height:300px;overflow:hidden;border-radius:4px;display:flex;align-items:flex-end;}
+.mcard .mbg{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .6s;}
+.mcard:hover .mbg{transform:scale(1.07);}
+.mcard .mscrim{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,6,5,.9),transparent 60%);}
+.mcard .mb{position:relative;z-index:1;padding:22px;}
+.mcard .mchip{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);}
+.mcard h4{font-family:var(--disp);font-size:1.9rem;text-transform:uppercase;line-height:.95;margin:8px 0 6px;}
+.mcard p{font-size:13.5px;color:var(--dim);}
+
+/* ABOUT + FOOT */
+.about{background:var(--bg2);border-top:1px solid var(--line);padding:clamp(70px,12vh,140px) 0;}
+.about .big{font-family:var(--disp);font-size:clamp(2.2rem,7vw,5rem);text-transform:uppercase;line-height:.92;max-width:16ch;margin-top:18px;}
+.about .big em{font-style:normal;color:var(--gold);}
+.about .social{margin-top:34px;display:flex;gap:26px;font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);}
+.about .social a:hover{color:var(--gold);}
+.foot{padding:40px 0;border-top:1px solid var(--line);}
+.foot-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--faint);text-transform:uppercase;}
+
+.reveal{opacity:0;transform:translateY(34px);}
+.reveal.in{opacity:1;transform:none;transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}.reveal{opacity:1!important;transform:none!important;}.hero .kicker,.hero h1,.hero .tag{opacity:1!important;transform:none!important;}}
+.pdays{display:inline-flex;align-items:center;margin-top:12px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#0B0908;background:var(--gold);padding:7px 13px;border-radius:100px;}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav"><div class="wrap nav-in">
+  <div class="brand">Anthony<span>.</span>Durham</div>
+  <div class="nav-links"><a href="#journeys">Journeys</a><a href="#concerts">Concerts</a><a href="#museums">Museums</a><a href="#about">About</a></div>
+</div></nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+  <div class="wrap hero-content">
+    <span class="kicker">Solo Travel Journal · Atlanta</span>
+    <h1>Anthony<br><span class="l2">Durham</span></h1>
+    <p class="tag">½ Man · ½ Amazing — chasing routes around the world, one passport stamp at a time.</p>
+  </div>
+  <div class="scroll-cue">Scroll<span>↓</span></div>
+</header>
+
+<!-- STATS -->
+<section class="stats">
+  <div><b data-count="5">0</b><span>Continents</span></div>
+  <div><b data-count="14">0</b><span>Countries</span></div>
+  <div><b data-count="6">0</b><span>Trips in 2026</span></div>
+  <div><b data-count="3">0</b><span>Shows this summer</span></div>
+</section>
+
+<!-- JOURNEYS -->
+<section class="wrap intro" id="journeys">
+  <span class="kicker">2026 — In Motion</span>
+  <h2>The <em>Journeys</em></h2>
+</section>
+
+<a class="panel" href="./houston/">
+  <div class="panel-bg" style="background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAwIDcwMCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ieE1pZFlNaWQgc2xpY2UiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJza3kiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMmEzYTYzIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC41NSIgc3RvcC1jb2xvcj0iIzljNWE0NCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlMGEwNGEiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjcwMCIgZmlsbD0idXJsKCNza3kpIi8+CiAgPGNpcmNsZSBjeD0iNTAwIiBjeT0iNDAwIiByPSI2MiIgZmlsbD0iI2Y0Yzk3YSIgb3BhY2l0eT0iMC44NSIvPgogIDwhLS0gc2t5bGluZSAtLT4KICA8ZyBmaWxsPSIjMTgxMjA4Ij4KICAgIDxyZWN0IHg9IjQwIiB5PSIzODAiIHdpZHRoPSI3MCIgaGVpZ2h0PSIzMjAiLz4KICAgIDxyZWN0IHg9IjEyMCIgeT0iMzAwIiB3aWR0aD0iNjAiIGhlaWdodD0iNDAwIi8+CiAgICA8cmVjdCB4PSIxOTAiIHk9IjM1MCIgd2lkdGg9IjgwIiBoZWlnaHQ9IjM1MCIvPgogICAgPHJlY3QgeD0iMjg1IiB5PSIyNTAiIHdpZHRoPSI2NCIgaGVpZ2h0PSI0NTAiLz48cG9seWdvbiBwb2ludHM9IjI4NSwyNTAgMzE3LDIxMCAzNDksMjUwIi8+CiAgICA8cmVjdCB4PSIzNjAiIHk9IjMzMCIgd2lkdGg9Ijc0IiBoZWlnaHQ9IjM3MCIvPgogICAgPHJlY3QgeD0iNDUwIiB5PSIyODAiIHdpZHRoPSI1OCIgaGVpZ2h0PSI0MjAiLz4KICAgIDxyZWN0IHg9IjUyMCIgeT0iMjIwIiB3aWR0aD0iNzAiIGhlaWdodD0iNDgwIi8+PHJlY3QgeD0iNTUxIiB5PSIxODAiIHdpZHRoPSI4IiBoZWlnaHQ9IjQ0Ii8+CiAgICA8cmVjdCB4PSI2MDIiIHk9IjMyMCIgd2lkdGg9IjgwIiBoZWlnaHQ9IjM4MCIvPgogICAgPHJlY3QgeD0iNjk0IiB5PSIyNzAiIHdpZHRoPSI2MiIgaGVpZ2h0PSI0MzAiLz48cG9seWdvbiBwb2ludHM9IjY5NCwyNzAgNzI1LDIzMiA3NTYsMjcwIi8+CiAgICA8cmVjdCB4PSI3NzAiIHk9IjM0MCIgd2lkdGg9Ijc4IiBoZWlnaHQ9IjM2MCIvPgogICAgPHJlY3QgeD0iODYwIiB5PSIzMDAiIHdpZHRoPSIxMDAiIGhlaWdodD0iNDAwIi8+CiAgPC9nPgo8L3N2Zz4K')"></div><div class="scrim"></div>
+  <div class="panel-inner">
+    <span class="pn">01 · Booked · Jun 17–20 · 🇺🇸</span><div class="pdays" data-cd="2026-06-17T00:00:00"></div>
+    <h3>Houston</h3>
+    <div class="route"><span class="s">Houston, TX</span></div>
+    <p class="blurb">A quick Texas weekend — in Wednesday, out Saturday. Space City for the food and a change of scene.</p>
+    <span class="cta">View journey →</span>
+  </div>
+</a>
+
+<a class="panel" href="./cartagena/">
+  <div class="panel-bg" style="background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAwIDcwMCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ieE1pZFlNaWQgc2xpY2UiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJza3kiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMWY1NTYwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC41NSIgc3RvcC1jb2xvcj0iI2MwN2EzYyIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlOGIyNWEiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjcwMCIgZmlsbD0idXJsKCNza3kpIi8+CiAgPGNpcmNsZSBjeD0iMzAwIiBjeT0iMzMwIiByPSI1OCIgZmlsbD0iI2Y2ZDI3ZSIgb3BhY2l0eT0iMC45Ii8+CiAgPCEtLSBjb2xvbmlhbCBza3lsaW5lOiBjYXRoZWRyYWwgZG9tZSwgYmVsbCB0b3dlciwgcm9vZnRvcHMgLS0+CiAgPGcgZmlsbD0iIzFhMTIwYiI+CiAgICA8IS0tIGJlbGwgdG93ZXIgLS0+CiAgICA8cmVjdCB4PSI1NjAiIHk9IjMwMCIgd2lkdGg9IjU4IiBoZWlnaHQ9IjE4MCIvPgogICAgPHBvbHlnb24gcG9pbnRzPSI1NjAsMzAwIDU4OSwyNjIgNjE4LDMwMCIvPgogICAgPCEtLSBjYXRoZWRyYWwgZG9tZSAtLT4KICAgIDxyZWN0IHg9IjY2MCIgeT0iMzUwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEzMCIvPgogICAgPHBhdGggZD0iTTY2MCwzNTAgcTYwLC04MCAxMjAsMCBaIi8+CiAgICA8cmVjdCB4PSI3MTUiIHk9IjI1MCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjYwIi8+CiAgICA8IS0tIGxvdyByb29mdG9wcyBsZWZ0IC0tPgogICAgPHJlY3QgeD0iNjAiIHk9IjQwOCIgd2lkdGg9IjkwIiBoZWlnaHQ9IjcyIi8+CiAgICA8cG9seWdvbiBwb2ludHM9IjYwLDQwOCAxMDUsMzc4IDE1MCw0MDgiLz4KICAgIDxyZWN0IHg9IjE3MCIgeT0iNDIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjYwIi8+CiAgICA8cmVjdCB4PSIzMDAiIHk9IjQwMiIgd2lkdGg9IjEwMCIgaGVpZ2h0PSI3OCIvPgogICAgPHBvbHlnb24gcG9pbnRzPSIzMDAsNDAyIDM1MCwzNzIgNDAwLDQwMiIvPgogICAgPHJlY3QgeD0iNDIwIiB5PSI0MjQiIHdpZHRoPSIxMjAiIGhlaWdodD0iNTYiLz4KICAgIDxyZWN0IHg9IjgwMCIgeT0iNDE2IiB3aWR0aD0iMTUwIiBoZWlnaHQ9IjY0Ii8+CiAgICA8cG9seWdvbiBwb2ludHM9IjgwMCw0MTYgODUwLDM4NiA5MDAsNDE2Ii8+CiAgPC9nPgogIDwhLS0gY2l0eSB3YWxsIC0tPgogIDxyZWN0IHk9IjQ4MCIgd2lkdGg9IjEwMDAiIGhlaWdodD0iMjIiIGZpbGw9IiMwZjBiMDYiLz4KICA8IS0tIHNlYSAtLT4KICA8cmVjdCB5PSI1MDIiIHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjE5OCIgZmlsbD0iIzEyM2I0NCIvPgogIDxyZWN0IHk9IjUwMiIgd2lkdGg9IjEwMDAiIGhlaWdodD0iNSIgZmlsbD0iI2U4YjI1YSIgb3BhY2l0eT0iMC41Ii8+Cjwvc3ZnPgo=')"></div><div class="scrim"></div>
+  <div class="panel-inner">
+    <span class="pn">02 · Booked · Aug 17–21 · 🇨🇴</span><div class="pdays" data-cd="2026-08-17T00:00:00"></div>
+    <h3>Cartagena</h3>
+    <div class="route"><span class="s">Cartagena, Colombia</span></div>
+    <p class="blurb">Colombia's walled Caribbean jewel — colonial ramparts at golden hour, Getsemaní nights, a Rosario Islands boat day.</p>
+    <span class="cta">View journey →</span>
+  </div>
+</a>
+
+<a class="panel" href="./spain/">
+  <div class="panel-bg" style="background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAwIDcwMCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ieE1pZFlNaWQgc2xpY2UiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJza3kiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjN2EzZjU0Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC41IiBzdG9wLWNvbG9yPSIjYzQ3YTNlIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2U2YjM1YSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjEwMDAiIGhlaWdodD0iNzAwIiBmaWxsPSJ1cmwoI3NreSkiLz4KICA8Y2lyY2xlIGN4PSI3NjAiIGN5PSIzODAiIHI9IjYwIiBmaWxsPSIjZjZkNDg4IiBvcGFjaXR5PSIwLjkiLz4KICA8IS0tIFNhZ3JhZGEtc3R5bGUgc3BpcmVzIC0tPgogIDxnIGZpbGw9IiMxYTEyMGIiPgogICAgPHBvbHlnb24gcG9pbnRzPSIzODAsNTAwIDQwMCwxNTAgNDIwLDUwMCIvPgogICAgPHBvbHlnb24gcG9pbnRzPSI0MzAsNTAwIDQ1MCwxMjAgNDcwLDUwMCIvPgogICAgPHBvbHlnb24gcG9pbnRzPSI0ODAsNTAwIDUwMCwxODAgNTIwLDUwMCIvPgogICAgPHBvbHlnb24gcG9pbnRzPSI1MjgsNTAwIDU0OCwxNTAgNTY4LDUwMCIvPgogICAgPHBvbHlnb24gcG9pbnRzPSIzMzUsNTAwIDM1MiwyNTAgMzY5LDUwMCIvPgogICAgPHBvbHlnb24gcG9pbnRzPSI1NzUsNTAwIDU5MiwyNTAgNjA5LDUwMCIvPgogICAgPCEtLSBzcGlyZSB0aXBzIC0tPgogICAgPGNpcmNsZSBjeD0iNDAwIiBjeT0iMTUwIiByPSI4Ii8+PGNpcmNsZSBjeD0iNDUwIiBjeT0iMTIwIiByPSI5Ii8+CiAgICA8Y2lyY2xlIGN4PSI1MDAiIGN5PSIxODAiIHI9IjgiLz48Y2lyY2xlIGN4PSI1NDgiIGN5PSIxNTAiIHI9IjgiLz4KICAgIDwhLS0gY2l0eSBiYXNlIC0tPgogICAgPHJlY3QgeD0iMCIgeT0iNDcwIiB3aWR0aD0iMTAwMCIgaGVpZ2h0PSIzMCIvPgogICAgPHJlY3QgeD0iNjAiIHk9IjQzMCIgd2lkdGg9IjgwIiBoZWlnaHQ9IjcwIi8+CiAgICA8cmVjdCB4PSIxNjAiIHk9IjQ0NSIgd2lkdGg9IjExMCIgaGVpZ2h0PSI1NSIvPgogICAgPHJlY3QgeD0iNzAwIiB5PSI0MzgiIHdpZHRoPSI5MCIgaGVpZ2h0PSI2MiIvPgogICAgPHJlY3QgeD0iODEwIiB5PSI0NTAiIHdpZHRoPSIxMzAiIGhlaWdodD0iNTAiLz4KICA8L2c+CiAgPHJlY3QgeT0iNTAwIiB3aWR0aD0iMTAwMCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiMyNDFhMTIiLz4KPC9zdmc+Cg==')"></div><div class="scrim"></div>
+  <div class="panel-inner">
+    <span class="pn">03 · Booked · Sep 13–25 · 🇵🇹 🇲🇦 🇪🇸</span><div class="pdays" data-cd="2026-09-13T00:00:00"></div>
+    <h3>Spain &amp;<br>Beyond</h3>
+    <div class="route"><span class="s">Funchal</span><span class="a">→</span><span class="s">Casablanca</span><span class="a">→</span><span class="s">Marrakech</span><span class="a">→</span><span class="s">Madrid</span><span class="a">→</span><span class="s">Barcelona</span></div>
+    <p class="blurb">One Atlantic-rim September — Madeira's cliffs, Morocco's medinas, and Spain's two great cities.</p>
+    <span class="cta">View journey →</span>
+  </div>
+</a>
+
+<a class="panel" href="./southern-africa/">
+  <div class="panel-bg" style="background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAwIDcwMCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ieE1pZFlNaWQgc2xpY2UiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJza3kiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMjQzZjVjIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC41IiBzdG9wLWNvbG9yPSIjOWQ1ODM2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2UwYTA0YSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjEwMDAiIGhlaWdodD0iNzAwIiBmaWxsPSJ1cmwoI3NreSkiLz4KICA8Y2lyY2xlIGN4PSI2OTAiIGN5PSIzNjAiIHI9IjY2IiBmaWxsPSIjZjRjOTZmIiBvcGFjaXR5PSIwLjkyIi8+CiAgPCEtLSBEZXZpbCdzIFBlYWsgKyBUYWJsZSBNb3VudGFpbiBwbGF0ZWF1ICsgTGlvbidzIEhlYWQgLS0+CiAgPHBhdGggZD0iTTAsNDc1IEwwLDQzMCBMOTAsMzYwIEwxNTAsMzcyIEwyMTAsMzE4IEwyNTAsMzEyIEwzMDAsMzA4IEw2NDAsMzA4IEw2OTAsMzMwIEw3MzUsMzIyIEw3NzAsMzAwIEw4MTUsMzUyIEw4ODAsMzkyIEwxMDAwLDQxOCBMMTAwMCw0NzUgWiIgZmlsbD0iIzE5MTMwOSIvPgogIDwhLS0gc2VhIC0tPgogIDxyZWN0IHk9IjQ3NSIgd2lkdGg9IjEwMDAiIGhlaWdodD0iMjI1IiBmaWxsPSIjMTUyOTNkIi8+CiAgPHJlY3QgeT0iNDc1IiB3aWR0aD0iMTAwMCIgaGVpZ2h0PSI1IiBmaWxsPSIjZTliMTVlIiBvcGFjaXR5PSIwLjU1Ii8+CiAgPHJlY3QgeT0iNTIwIiB3aWR0aD0iMTAwMCIgaGVpZ2h0PSIyIiBmaWxsPSIjM2E1ZTdlIiBvcGFjaXR5PSIwLjQiLz4KPC9zdmc+Cg==')"></div><div class="scrim"></div>
+  <div class="panel-inner">
+    <span class="pn">04 · Booked · Dec 28 – Jan 12 · 🇿🇦 🇿🇼 🇿🇲 🇧🇼</span><div class="pdays" data-cd="2026-12-28T00:00:00"></div>
+    <h3>Southern<br>Africa</h3>
+    <div class="route"><span class="s">Johannesburg</span><span class="a">→</span><span class="s">Vic Falls</span><span class="a">→</span><span class="s">Livingstone</span><span class="a">→</span><span class="s">Kasane</span><span class="a">→</span><span class="s">Maun</span><span class="a">→</span><span class="s">Cape Town</span></div>
+    <p class="blurb">Four countries after sunset — New Year's in Jozi, Victoria Falls, the Devil's Pool dare, big-game country, and the Cape to close.</p>
+    <span class="cta">View journey →</span>
+  </div>
+</a>
+
+<!-- RADAR -->
+<section class="wrap radar reveal">
+  <h3>On the radar</h3>
+  <p>Dreamed-of routes, not yet booked — they graduate to the big screen once dates lock.</p>
+  <div class="chips">
+    <span class="rchip"><b>Feb 2027</b> · Rio Carnival</span>
+    <span class="rchip"><b>Apr 2027</b> · Southeast Asia — Thailand / Vietnam</span>
+    <span class="rchip">Utah Mighty 5</span>
+    <span class="rchip">Sedona</span>
+    <span class="rchip">Seychelles + Mauritius</span>
+  </div>
+</section>
+
+<!-- CONCERTS -->
+<section class="concerts" id="concerts"><div class="wrap">
+  <span class="kicker reveal">Shows Worth Flying For</span>
+  <h2 class="reveal">The <em style="font-style:normal;color:var(--gold)">Concerts</em></h2>
+  <div class="reveal">
+    <div class="crow"><span class="date">JUL 9 · 2026</span><div><h4>DJ Premier &amp; The Alchemist</h4><div class="venue">Webster Hall · New York City · 8:00 PM</div></div><span class="chip">Confirmed</span></div>
+    <div class="crow"><span class="date">JUL 12 · 2026</span><div><h4>Jay-Z · Extra Innings</h4><div class="venue">Yankee Stadium · New York City · 8:00 PM</div></div><span class="chip">Confirmed</span></div>
+    <div class="crow"><span class="date">AUG 25 · 2026</span><div><h4>Nas &amp; The Roots</h4><div class="venue">Junkyard · Denver · 6:30 PM · feat. Jadakiss</div></div><span class="chip">Confirmed</span></div>
+  </div>
+  <a class="viewall" href="./concerts/">Full concert log →</a>
+</div></section>
+
+<!-- MUSEUMS -->
+<section class="wrap museums" id="museums">
+  <span class="kicker reveal">Heritage Along the Way</span>
+  <h2 class="reveal">The <em style="font-style:normal;color:var(--gold)">Museums</em></h2>
+  <div class="mgrid reveal">
+    <a class="mcard" href="./museums/"><div class="mbg" style="background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAwIDcwMCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ieE1pZFlNaWQgc2xpY2UiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJza3kiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjM2EyZjRmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC42IiBzdG9wLWNvbG9yPSIjN2E1YTNlIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2M4OWE1NSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjEwMDAiIGhlaWdodD0iNzAwIiBmaWxsPSJ1cmwoI3NreSkiLz4KICA8Y2lyY2xlIGN4PSI1MDAiIGN5PSIyNTAiIHI9IjE1MCIgZmlsbD0iI2U5Yzg3OCIgb3BhY2l0eT0iMC4xOCIvPgogIDwhLS0gZmFjYWRlIC0tPgogIDxnIGZpbGw9IiMxODExMDkiPgogICAgPCEtLSBwZWRpbWVudCAtLT4KICAgIDxwb2x5Z29uIHBvaW50cz0iMjUwLDMwMCA1MDAsMjAwIDc1MCwzMDAiLz4KICAgIDxyZWN0IHg9IjI1MCIgeT0iMzAwIiB3aWR0aD0iNTAwIiBoZWlnaHQ9IjM0Ii8+CiAgICA8IS0tIGNvbHVtbnMgLS0+CiAgICA8cmVjdCB4PSIyODAiIHk9IjM0MCIgd2lkdGg9IjM0IiBoZWlnaHQ9IjI2MCIvPgogICAgPHJlY3QgeD0iMzYwIiB5PSIzNDAiIHdpZHRoPSIzNCIgaGVpZ2h0PSIyNjAiLz4KICAgIDxyZWN0IHg9IjQ0MCIgeT0iMzQwIiB3aWR0aD0iMzQiIGhlaWdodD0iMjYwIi8+CiAgICA8cmVjdCB4PSI1MjUiIHk9IjM0MCIgd2lkdGg9IjM0IiBoZWlnaHQ9IjI2MCIvPgogICAgPHJlY3QgeD0iNjA1IiB5PSIzNDAiIHdpZHRoPSIzNCIgaGVpZ2h0PSIyNjAiLz4KICAgIDxyZWN0IHg9IjY4NSIgeT0iMzQwIiB3aWR0aD0iMzQiIGhlaWdodD0iMjYwIi8+CiAgICA8IS0tIHN0ZXBzIC0tPgogICAgPHJlY3QgeD0iMjMwIiB5PSI2MDAiIHdpZHRoPSI1NDAiIGhlaWdodD0iMTYiLz4KICAgIDxyZWN0IHg9IjIwMCIgeT0iNjE2IiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjE2Ii8+CiAgICA8cmVjdCB4PSIxNzAiIHk9IjYzMiIgd2lkdGg9IjY2MCIgaGVpZ2h0PSIxOCIvPgogIDwvZz4KPC9zdmc+Cg==')"></div><div class="mscrim"></div><div class="mb"><div class="mchip">Booked · Oct 27</div><h4>Obama Center</h4><p>Chicago · Campus Experience Tour</p></div></a>
+    <a class="mcard" href="./museums/"><div class="mbg" style="background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAwIDcwMCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ieE1pZFlNaWQgc2xpY2UiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJza3kiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjM2EyZjRmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC42IiBzdG9wLWNvbG9yPSIjN2E1YTNlIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2M4OWE1NSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjEwMDAiIGhlaWdodD0iNzAwIiBmaWxsPSJ1cmwoI3NreSkiLz4KICA8Y2lyY2xlIGN4PSI1MDAiIGN5PSIyNTAiIHI9IjE1MCIgZmlsbD0iI2U5Yzg3OCIgb3BhY2l0eT0iMC4xOCIvPgogIDwhLS0gZmFjYWRlIC0tPgogIDxnIGZpbGw9IiMxODExMDkiPgogICAgPCEtLSBwZWRpbWVudCAtLT4KICAgIDxwb2x5Z29uIHBvaW50cz0iMjUwLDMwMCA1MDAsMjAwIDc1MCwzMDAiLz4KICAgIDxyZWN0IHg9IjI1MCIgeT0iMzAwIiB3aWR0aD0iNTAwIiBoZWlnaHQ9IjM0Ii8+CiAgICA8IS0tIGNvbHVtbnMgLS0+CiAgICA8cmVjdCB4PSIyODAiIHk9IjM0MCIgd2lkdGg9IjM0IiBoZWlnaHQ9IjI2MCIvPgogICAgPHJlY3QgeD0iMzYwIiB5PSIzNDAiIHdpZHRoPSIzNCIgaGVpZ2h0PSIyNjAiLz4KICAgIDxyZWN0IHg9IjQ0MCIgeT0iMzQwIiB3aWR0aD0iMzQiIGhlaWdodD0iMjYwIi8+CiAgICA8cmVjdCB4PSI1MjUiIHk9IjM0MCIgd2lkdGg9IjM0IiBoZWlnaHQ9IjI2MCIvPgogICAgPHJlY3QgeD0iNjA1IiB5PSIzNDAiIHdpZHRoPSIzNCIgaGVpZ2h0PSIyNjAiLz4KICAgIDxyZWN0IHg9IjY4NSIgeT0iMzQwIiB3aWR0aD0iMzQiIGhlaWdodD0iMjYwIi8+CiAgICA8IS0tIHN0ZXBzIC0tPgogICAgPHJlY3QgeD0iMjMwIiB5PSI2MDAiIHdpZHRoPSI1NDAiIGhlaWdodD0iMTYiLz4KICAgIDxyZWN0IHg9IjIwMCIgeT0iNjE2IiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjE2Ii8+CiAgICA8cmVjdCB4PSIxNzAiIHk9IjYzMiIgd2lkdGg9IjY2MCIgaGVpZ2h0PSIxOCIvPgogIDwvZz4KPC9zdmc+Cg==')"></div><div class="mscrim"></div><div class="mb"><div class="mchip">Planning · July</div><h4>Nat Geo</h4><p>Washington, DC</p></div></a>
+    <a class="mcard" href="./museums/"><div class="mbg" style="background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAwIDcwMCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ieE1pZFlNaWQgc2xpY2UiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJza3kiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjM2EyZjRmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC42IiBzdG9wLWNvbG9yPSIjN2E1YTNlIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2M4OWE1NSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjEwMDAiIGhlaWdodD0iNzAwIiBmaWxsPSJ1cmwoI3NreSkiLz4KICA8Y2lyY2xlIGN4PSI1MDAiIGN5PSIyNTAiIHI9IjE1MCIgZmlsbD0iI2U5Yzg3OCIgb3BhY2l0eT0iMC4xOCIvPgogIDwhLS0gZmFjYWRlIC0tPgogIDxnIGZpbGw9IiMxODExMDkiPgogICAgPCEtLSBwZWRpbWVudCAtLT4KICAgIDxwb2x5Z29uIHBvaW50cz0iMjUwLDMwMCA1MDAsMjAwIDc1MCwzMDAiLz4KICAgIDxyZWN0IHg9IjI1MCIgeT0iMzAwIiB3aWR0aD0iNTAwIiBoZWlnaHQ9IjM0Ii8+CiAgICA8IS0tIGNvbHVtbnMgLS0+CiAgICA8cmVjdCB4PSIyODAiIHk9IjM0MCIgd2lkdGg9IjM0IiBoZWlnaHQ9IjI2MCIvPgogICAgPHJlY3QgeD0iMzYwIiB5PSIzNDAiIHdpZHRoPSIzNCIgaGVpZ2h0PSIyNjAiLz4KICAgIDxyZWN0IHg9IjQ0MCIgeT0iMzQwIiB3aWR0aD0iMzQiIGhlaWdodD0iMjYwIi8+CiAgICA8cmVjdCB4PSI1MjUiIHk9IjM0MCIgd2lkdGg9IjM0IiBoZWlnaHQ9IjI2MCIvPgogICAgPHJlY3QgeD0iNjA1IiB5PSIzNDAiIHdpZHRoPSIzNCIgaGVpZ2h0PSIyNjAiLz4KICAgIDxyZWN0IHg9IjY4NSIgeT0iMzQwIiB3aWR0aD0iMzQiIGhlaWdodD0iMjYwIi8+CiAgICA8IS0tIHN0ZXBzIC0tPgogICAgPHJlY3QgeD0iMjMwIiB5PSI2MDAiIHdpZHRoPSI1NDAiIGhlaWdodD0iMTYiLz4KICAgIDxyZWN0IHg9IjIwMCIgeT0iNjE2IiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjE2Ii8+CiAgICA8cmVjdCB4PSIxNzAiIHk9IjYzMiIgd2lkdGg9IjY2MCIgaGVpZ2h0PSIxOCIvPgogIDwvZz4KPC9zdmc+Cg==')"></div><div class="mscrim"></div><div class="mb"><div class="mchip">On the radar</div><h4>Hip Hop Museum</h4><p>The Bronx, NYC</p></div></a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about"><div class="wrap">
+  <span class="kicker reveal">About</span>
+  <p class="big reveal">I travel alone — camera rolling, route mapped. Built so family &amp; friends can <em>ride along</em>.</p>
+  <div class="social reveal"><a href="#">Instagram</a><a href="#">YouTube</a><a href="#">Email</a></div>
+</div></section>
+
+<footer class="foot"><div class="wrap foot-in">
+  <span>© 2026 Anthony Durham — made for family &amp; friends</span>
+  <span>½ Man · ½ Amazing</span>
+</div></footer>
+
+<script>
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>{nav.classList.toggle('scrolled',scrollY>40);});
+// reveals
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.14});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// parallax on panels
+const panels=[...document.querySelectorAll('.panel')];
+let ticking=false;
+function px(){
+  panels.forEach(p=>{const r=p.getBoundingClientRect();const bg=p.querySelector('.panel-bg');
+    if(r.bottom>0&&r.top<innerHeight){const off=(r.top/innerHeight)*40;bg.style.transform='translateY('+off+'px)';}});
+  ticking=false;
+}
+addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(px);ticking=true;}});
+// stat counters
+const sObs=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){const el=e.target,t=+el.dataset.count;let n=0;const step=Math.max(1,Math.round(t/40));const id=setInterval(()=>{n+=step;if(n>=t){n=t;clearInterval(id);}el.textContent=n;},26);sObs.unobserve(el);}});},{threshold:.6});
+document.querySelectorAll('.stats b').forEach(el=>sObs.observe(el));
+function pcd(){document.querySelectorAll(".pdays").forEach(function(el){var t=new Date(el.getAttribute("data-cd")).getTime()-Date.now();var d=Math.ceil(t/864e5);el.textContent=d>0?d+" days to go":(d===0?"Today!":"Underway");});}pcd();setInterval(pcd,60000);
+</script>
+</body>
+</html>

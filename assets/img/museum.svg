@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a2f4f"/>
+      <stop offset="0.6" stop-color="#7a5a3e"/>
+      <stop offset="1" stop-color="#c89a55"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="700" fill="url(#sky)"/>
+  <circle cx="500" cy="250" r="150" fill="#e9c878" opacity="0.18"/>
+  <!-- facade -->
+  <g fill="#181109">
+    <!-- pediment -->
+    <polygon points="250,300 500,200 750,300"/>
+    <rect x="250" y="300" width="500" height="34"/>
+    <!-- columns -->
+    <rect x="280" y="340" width="34" height="260"/>
+    <rect x="360" y="340" width="34" height="260"/>
+    <rect x="440" y="340" width="34" height="260"/>
+    <rect x="525" y="340" width="34" height="260"/>
+    <rect x="605" y="340" width="34" height="260"/>
+    <rect x="685" y="340" width="34" height="260"/>
+    <!-- steps -->
+    <rect x="230" y="600" width="540" height="16"/>
+    <rect x="200" y="616" width="600" height="16"/>
+    <rect x="170" y="632" width="660" height="18"/>
+  </g>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#243f5c"/>
+      <stop offset="0.5" stop-color="#9d5836"/>
+      <stop offset="1" stop-color="#e0a04a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="700" fill="url(#sky)"/>
+  <circle cx="690" cy="360" r="66" fill="#f4c96f" opacity="0.92"/>
+  <!-- Devil's Peak + Table Mountain plateau + Lion's Head -->
+  <path d="M0,475 L0,430 L90,360 L150,372 L210,318 L250,312 L300,308 L640,308 L690,330 L735,322 L770,300 L815,352 L880,392 L1000,418 L1000,475 Z" fill="#191309"/>
+  <!-- sea -->
+  <rect y="475" width="1000" height="225" fill="#15293d"/>
+  <rect y="475" width="1000" height="5" fill="#e9b15e" opacity="0.55"/>
+  <rect y="520" width="1000" height="2" fill="#3a5e7e" opacity="0.4"/>
+</svg>

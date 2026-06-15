@@ -1,0 +1,143 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cartagena — Anthony Durham</title><link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<style>
+/* ============================================================
+   trip.css — BOLD CINEMATIC system for all sub-pages
+   Gold-on-black, Anton display, full-bleed hero art.
+============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+:root{
+  --bg:#0B0908;--bg2:#13100C;--card:#181410;--text:#F6F1E8;--dim:#B9AE9C;--faint:#6E6557;
+  --gold:#E6B24C;--gold2:#F4CE74;--line:rgba(246,241,232,.12);
+  --disp:"Anton",Impact,sans-serif;--body:"Hanken Grotesk",system-ui,sans-serif;--mono:"Space Mono",monospace;
+  --maxw:1120px;--gutter:clamp(20px,5vw,64px);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+a{color:inherit;text-decoration:none;}
+::selection{background:var(--gold);color:#000;}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
+.wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--gutter);}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);}
+
+.bar{position:fixed;top:0;left:0;right:0;z-index:60;transition:background .4s,border-color .4s;border-bottom:1px solid transparent;}
+.bar.solid,.bar{background:rgba(11,9,8,.7);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);}
+.bar-in{display:flex;align-items:center;justify-content:space-between;height:62px;}
+.back{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);display:inline-flex;gap:8px;align-items:center;transition:color .25s,gap .3s;}
+.back:hover{color:var(--gold);gap:11px;}
+.bar .mark{font-family:var(--disp);font-size:20px;letter-spacing:.04em;text-transform:uppercase;}
+.bar .mark span{color:var(--gold);}
+
+/* CINEMATIC HERO */
+.hero{position:relative;min-height:88vh;min-height:88svh;overflow:hidden;
+  background:radial-gradient(60% 70% at 75% 20%,rgba(230,178,76,.18),transparent 60%),radial-gradient(50% 60% at 15% 90%,rgba(196,90,60,.16),transparent 60%),var(--bg);}
+.hero::before{display:none;}
+.band{position:absolute!important;inset:0!important;z-index:0;height:auto!important;margin:0!important;padding:0!important;background-size:cover;background-position:center;animation:kb 20s ease-in-out infinite alternate;}
+@keyframes kb{0%{transform:scale(1.05);}100%{transform:scale(1.16);}}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(8,6,5,.94) 3%,rgba(8,6,5,.25) 48%,rgba(8,6,5,.5));}
+.band .place{display:none;}
+.hero-in{position:relative;z-index:2;min-height:88vh;display:flex;flex-direction:column;justify-content:flex-end;width:100%;max-width:var(--maxw);margin:0 auto;padding-block:96px clamp(40px,8vh,90px);}
+.hero-in>*:not(.band){position:relative;z-index:1;}
+.meta-line{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;display:flex;flex-wrap:wrap;gap:8px 16px;border:none!important;padding:0!important;}
+.meta-line .up,.meta-line .done{color:var(--gold);}
+.hero h1{font-family:var(--disp);font-weight:400;font-size:clamp(2.8rem,9.5vw,6.5rem);line-height:.86;letter-spacing:.01em;text-transform:uppercase;}
+.hero h1 em{font-style:normal;color:var(--gold);}
+.hero .lede{margin-top:22px;max-width:600px;color:var(--dim);font-size:clamp(1.02rem,2.2vw,1.22rem);}
+.spine{display:flex;flex-wrap:wrap;align-items:center;gap:8px 6px;font-family:var(--mono);font-size:13px;color:var(--text);margin-top:26px;padding:16px 0 0;border-top:1px solid var(--line);border-bottom:none;}
+.spine .stop{position:relative;padding-left:14px;white-space:nowrap;}
+.spine .stop::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:6px;height:6px;border-radius:50%;background:var(--gold);}
+.spine .stop.opt{color:var(--dim);}.spine .stop.opt::before{background:transparent;border:1px solid var(--dim);}
+.spine .arrow{color:var(--gold);}
+
+.sec{padding-top:clamp(54px,9vh,110px);}
+.sec>.eyebrow{display:block;margin-bottom:12px;}
+.sec h2{font-family:var(--disp);font-weight:400;font-size:clamp(2rem,6vw,3.6rem);text-transform:uppercase;line-height:.92;letter-spacing:.01em;margin-bottom:34px;}
+
+/* leftover facts (if any) */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border:1px solid var(--line);}
+.facts div{padding:18px 20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);}
+.facts .k{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:7px;}
+.facts .v{font-size:14.5px;color:var(--text);}.facts .v small{display:block;color:var(--dim);font-size:12px;margin-top:3px;}
+
+/* itinerary */
+.legs{position:relative;}
+.legs::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:1px;background:linear-gradient(var(--gold),var(--line));}
+.leg{position:relative;padding:0 0 40px 40px;}
+.leg::before{content:"";position:absolute;left:0;top:8px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:2px solid var(--gold);}
+.leg.opt::before{border-color:var(--faint);}
+.leg:last-child{padding-bottom:0;}
+.leg .lmeta{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:6px;}
+.leg .lmeta b{color:var(--gold);font-weight:400;}.leg .lmeta .opttag{color:var(--faint);}
+.leg h3{font-family:var(--disp);font-weight:400;font-size:clamp(1.7rem,4vw,2.4rem);text-transform:uppercase;line-height:.95;margin-bottom:12px;}
+.leg p{color:var(--dim);font-size:15.5px;max-width:620px;margin-bottom:14px;}
+.tags{display:flex;flex-wrap:wrap;gap:8px;}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);border:1px solid var(--line);border-radius:100px;padding:6px 12px;}
+
+.hl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;}
+.hl{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:24px;transition:transform .35s,border-color .35s;}
+.hl:hover{transform:translateY(-5px);border-color:rgba(230,178,76,.5);}
+.hl .n{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--gold);}
+.hl h4{font-family:var(--disp);font-weight:400;font-size:1.5rem;text-transform:uppercase;line-height:.98;margin:10px 0 8px;}
+.hl p{color:var(--dim);font-size:14.5px;}
+
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));grid-auto-rows:180px;gap:12px;}
+.gal .tile{position:relative;border:1px solid var(--line);border-radius:3px;background-size:cover;background-position:center;overflow:hidden;}
+.gal .tile.big{grid-column:span 2;grid-row:span 2;}
+.gal .tile::after{content:attr(data-cap);position:absolute;left:12px;bottom:10px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(246,241,232,.75);}
+@media(max-width:520px){.gal .tile.big{grid-column:span 2;}}
+.swap-note{font-family:var(--mono);font-size:11px;color:var(--faint);margin-top:14px;letter-spacing:.04em;}
+.swap-note span{color:var(--dim);}
+
+.know{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));border:1px solid var(--line);border-radius:4px;overflow:hidden;}
+.know div{padding:22px;border-right:1px solid var(--line);}
+.know div:last-child{border-right:none;}
+.know .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+.know .v{font-size:15px;color:var(--text);}
+
+.loglist{display:flex;flex-direction:column;border-top:1px solid var(--line);}
+.logrow{position:relative;display:grid;grid-template-columns:130px 1fr auto;gap:18px;align-items:center;padding:26px 4px;border-bottom:1px solid var(--line);transition:padding-left .3s,background .25s;}
+.logrow:hover{padding-left:12px;background:rgba(246,241,232,.02);}
+.logrow .date{font-family:var(--mono);font-size:12.5px;color:var(--gold);letter-spacing:.04em;}
+.logrow .what h4{font-family:var(--disp);font-weight:400;font-size:clamp(1.5rem,4vw,2.2rem);text-transform:uppercase;line-height:.96;}
+.logrow .what .venue{font-family:var(--mono);font-size:12px;color:var(--dim);margin-top:7px;}
+.logrow .what .note{font-size:14px;color:var(--faint);margin-top:6px;}
+.logrow .chip{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#0B0908;background:var(--gold);border-radius:100px;padding:6px 12px;white-space:nowrap;height:fit-content;}
+.logrow .chip.done,.logrow .chip.plan{background:transparent;color:var(--gold);border:1px solid var(--gold);}
+@media(max-width:560px){.logrow{grid-template-columns:1fr auto;}.logrow .date{grid-column:1/-1;}}
+
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px;}
+.mcard{position:relative;height:300px;border:1px solid var(--line);border-radius:4px;overflow:hidden;display:flex;align-items:flex-end;}
+.mcard .mimg{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .6s;}
+.mcard:hover .mimg{transform:scale(1.07);}
+.mcard::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(8,6,5,.92),transparent 60%);}
+.mcard .mchip{position:absolute;top:14px;right:14px;z-index:2;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:100px;background:var(--gold);color:#0B0908;}
+.mcard .mchip.plan{background:transparent;color:var(--gold);border:1px solid var(--gold);}
+.mcard .mbody{position:relative;z-index:2;padding:22px;}
+.mcard .mcity{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+.mcard h4{font-family:var(--disp);font-weight:400;font-size:1.7rem;text-transform:uppercase;line-height:.96;margin-bottom:8px;}
+.mcard p{font-size:14px;color:var(--dim);}
+
+.foot{border-top:1px solid var(--line);background:var(--bg2);padding-block:46px;margin-top:clamp(60px,10vh,120px);}
+.foot-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:22px;align-items:center;}
+.foot .back{font-size:13px;}
+.foot p{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--faint);text-transform:uppercase;}
+.reveal{opacity:0;transform:translateY(28px);}
+.reveal.in{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}.reveal{opacity:1!important;transform:none!important;}}
+
+.cd-label{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-top:28px;margin-bottom:10px;}
+.countdown{display:flex;gap:clamp(16px,4vw,34px);}
+.countdown .u b{font-family:var(--disp);font-weight:400;font-size:clamp(2rem,6.5vw,3.6rem);color:var(--text);line-height:1;display:block;}
+.countdown .u span{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-top:7px;display:block;}
+.cc-list{border-top:1px solid var(--line);}
+.cc-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;padding:18px 0;border-bottom:1px solid var(--line);}
+.cc-row .flag{font-size:24px;line-height:1;}
+.cc-row .country{font-family:var(--disp);font-weight:400;font-size:clamp(1.3rem,3.5vw,1.9rem);text-transform:uppercase;}
+.cc-row .cities{font-family:var(--mono);font-size:12.5px;color:var(--dim);letter-spacing:.03em;margin-left:auto;}
+@media(max-width:520px){.cc-row .cities{margin-left:0;width:100%;}}
+
+</style></head><body>
+<header class="bar"><div class="wrap bar-in"><a class="back" href="../index.html">← All Journeys</a><div class="mark">Anthony<span>.</span>Durham</div></div></header><section class="hero"><div class="wrap hero-in"><div class="band" style="background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAwIDcwMCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ieE1pZFlNaWQgc2xpY2UiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJza3kiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMWY1NTYwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC41NSIgc3RvcC1jb2xvcj0iI2MwN2EzYyIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlOGIyNWEiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjcwMCIgZmlsbD0idXJsKCNza3kpIi8+CiAgPGNpcmNsZSBjeD0iMzAwIiBjeT0iMzMwIiByPSI1OCIgZmlsbD0iI2Y2ZDI3ZSIgb3BhY2l0eT0iMC45Ii8+CiAgPCEtLSBjb2xvbmlhbCBza3lsaW5lOiBjYXRoZWRyYWwgZG9tZSwgYmVsbCB0b3dlciwgcm9vZnRvcHMgLS0+CiAgPGcgZmlsbD0iIzFhMTIwYiI+CiAgICA8IS0tIGJlbGwgdG93ZXIgLS0+CiAgICA8cmVjdCB4PSI1NjAiIHk9IjMwMCIgd2lkdGg9IjU4IiBoZWlnaHQ9IjE4MCIvPgogICAgPHBvbHlnb24gcG9pbnRzPSI1NjAsMzAwIDU4OSwyNjIgNjE4LDMwMCIvPgogICAgPCEtLSBjYXRoZWRyYWwgZG9tZSAtLT4KICAgIDxyZWN0IHg9IjY2MCIgeT0iMzUwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEzMCIvPgogICAgPHBhdGggZD0iTTY2MCwzNTAgcTYwLC04MCAxMjAsMCBaIi8+CiAgICA8cmVjdCB4PSI3MTUiIHk9IjI1MCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjYwIi8+CiAgICA8IS0tIGxvdyByb29mdG9wcyBsZWZ0IC0tPgogICAgPHJlY3QgeD0iNjAiIHk9IjQwOCIgd2lkdGg9IjkwIiBoZWlnaHQ9IjcyIi8+CiAgICA8cG9seWdvbiBwb2ludHM9IjYwLDQwOCAxMDUsMzc4IDE1MCw0MDgiLz4KICAgIDxyZWN0IHg9IjE3MCIgeT0iNDIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjYwIi8+CiAgICA8cmVjdCB4PSIzMDAiIHk9IjQwMiIgd2lkdGg9IjEwMCIgaGVpZ2h0PSI3OCIvPgogICAgPHBvbHlnb24gcG9pbnRzPSIzMDAsNDAyIDM1MCwzNzIgNDAwLDQwMiIvPgogICAgPHJlY3QgeD0iNDIwIiB5PSI0MjQiIHdpZHRoPSIxMjAiIGhlaWdodD0iNTYiLz4KICAgIDxyZWN0IHg9IjgwMCIgeT0iNDE2IiB3aWR0aD0iMTUwIiBoZWlnaHQ9IjY0Ii8+CiAgICA8cG9seWdvbiBwb2ludHM9IjgwMCw0MTYgODUwLDM4NiA5MDAsNDE2Ii8+CiAgPC9nPgogIDwhLS0gY2l0eSB3YWxsIC0tPgogIDxyZWN0IHk9IjQ4MCIgd2lkdGg9IjEwMDAiIGhlaWdodD0iMjIiIGZpbGw9IiMwZjBiMDYiLz4KICA8IS0tIHNlYSAtLT4KICA8cmVjdCB5PSI1MDIiIHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjE5OCIgZmlsbD0iIzEyM2I0NCIvPgogIDxyZWN0IHk9IjUwMiIgd2lkdGg9IjEwMDAiIGhlaWdodD0iNSIgZmlsbD0iI2U4YjI1YSIgb3BhY2l0eT0iMC41Ii8+Cjwvc3ZnPgo=')"></div><div class="meta-line"><span class="up">● Booked</span><span>🇨🇴 Colombia</span><span>Aug 17 – 21 · 5 days</span></div><h1>The Walled<br><em>City</em></h1><p class="lede">Colombia's Caribbean jewel — colonial ramparts at golden hour, Getsemaní after dark, and island days off the coast.</p><div class="spine"><span class="stop">Cartagena</span></div><div class="cd-label">Countdown to departure</div><div class="countdown" data-countdown="2026-08-17T00:00:00"><div class="u"><b class="d">–</b><span>Days</span></div><div class="u"><b class="h">–</b><span>Hrs</span></div><div class="u"><b class="m">–</b><span>Min</span></div><div class="u"><b class="s">–</b><span>Sec</span></div></div></div></section><section class="sec wrap reveal"><span class="eyebrow">Where</span><h2>Countries &amp; Cities</h2><div class="cc-list"><div class="cc-row"><span class="flag">🇨🇴</span><span class="country">Colombia</span><span class="cities">Cartagena</span></div></div></section><section class="sec wrap reveal"><span class="eyebrow">The Route</span><h2>Leg by leg</h2><div class="legs"><div class="leg"><div class="lmeta">🇨🇴 Bolívar · 4 nights</div><h3>Cartagena</h3><p>Base inside the walled Old City — balconied lanes and bougainvillea, the ramparts at sunset, Getsemaní's street art and nightlife.</p><div class="tags"><span class="tag">Old City</span><span class="tag">Getsemaní</span><span class="tag">Caribbean</span></div></div><div class="leg"><div class="lmeta">🇨🇴 Off the coast · day trip</div><h3>Rosario Islands</h3><p>A boat day out to clear turquoise water and white sand — the trip's beach chapter.</p><div class="tags"><span class="tag">Islands</span><span class="tag">Beach</span><span class="tag">Boat day</span></div></div></div></section><section class="sec wrap reveal"><span class="eyebrow">Marquee Moments</span><h2>The ones I'll chase</h2><div class="hl-grid"><div class="hl"><div class="n">01</div><h4>The Walls at Sunset</h4><p>Las Bóvedas to Café del Mar — ramparts glowing over the Caribbean.</p></div><div class="hl"><div class="n">02</div><h4>Getsemaní After Dark</h4><p>Umbrella-strung lanes, street art, and the neighbourhood that owns the nights.</p></div><div class="hl"><div class="n">03</div><h4>Rosario Islands</h4><p>A boat day to turquoise water off the coast.</p></div><div class="hl"><div class="n">04</div><h4>Old City Colour</h4><p>Every balcony and doorway a frame.</p></div></div></section><section class="sec wrap reveal"><span class="eyebrow">Gallery</span><h2>Frames from the road</h2><div class="gal"><div class="tile big" data-cap="Old City" style="background-image:linear-gradient(135deg,#3a2a5a,#6b4a1c);"></div><div class="tile" data-cap="Getsemaní" style="background-image:linear-gradient(135deg,#5a2c6b,#7a5a1e);"></div><div class="tile" data-cap="The Walls" style="background-image:linear-gradient(135deg,#2a1f3a,#8a4a2c);"></div><div class="tile" data-cap="Rosario" style="background-image:linear-gradient(135deg,#163448,#1d5560);"></div><div class="tile" data-cap="Caribbean" style="background-image:linear-gradient(135deg,#1d5560,#3a2a5a);"></div></div><p class="swap-note">Swap each tile for a photo: <span>background-image:url('./img/your-photo.jpg')</span></p></section><section class="sec wrap reveal"><span class="eyebrow">Good to Know</span><h2>The shape of it</h2><div class="know"><div><div class="k">When</div><div class="v">August — hot, humid, full Caribbean summer.</div></div><div><div class="k">Getting there</div><div class="v">ATL via Fort Lauderdale on JetBlue.</div></div><div><div class="k">Pace</div><div class="v">Four nights — one city, done well.</div></div><div><div class="k">Don't miss</div><div class="v">The walls at sunset and a Rosario boat day.</div></div></div></section><footer class="foot"><div class="wrap foot-in"><a class="back" href="../index.html">← Back to all journeys</a><p>© 2026 Anthony Durham · ½ Man, ½ Amazing</p></div></footer>
+<script>const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));</script>
+<script>function cd(){document.querySelectorAll("[data-countdown]").forEach(function(el){var t=new Date(el.getAttribute("data-countdown")).getTime()-Date.now();if(t<0)t=0;var d=Math.floor(t/864e5),h=Math.floor(t/36e5)%24,m=Math.floor(t/6e4)%60,s=Math.floor(t/1e3)%60;var q=function(c){return el.querySelector(c);};if(q(".d"))q(".d").textContent=d;if(q(".h"))q(".h").textContent=h;if(q(".m"))q(".m").textContent=m;if(q(".s"))q(".s").textContent=s;});}cd();setInterval(cd,1000);</script></body></html>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1f5560"/>
+      <stop offset="0.55" stop-color="#c07a3c"/>
+      <stop offset="1" stop-color="#e8b25a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="700" fill="url(#sky)"/>
+  <circle cx="300" cy="330" r="58" fill="#f6d27e" opacity="0.9"/>
+  <!-- colonial skyline: cathedral dome, bell tower, rooftops -->
+  <g fill="#1a120b">
+    <!-- bell tower -->
+    <rect x="560" y="300" width="58" height="180"/>
+    <polygon points="560,300 589,262 618,300"/>
+    <!-- cathedral dome -->
+    <rect x="660" y="350" width="120" height="130"/>
+    <path d="M660,350 q60,-80 120,0 Z"/>
+    <rect x="715" y="250" width="10" height="60"/>
+    <!-- low rooftops left -->
+    <rect x="60" y="408" width="90" height="72"/>
+    <polygon points="60,408 105,378 150,408"/>
+    <rect x="170" y="420" width="120" height="60"/>
+    <rect x="300" y="402" width="100" height="78"/>
+    <polygon points="300,402 350,372 400,402"/>
+    <rect x="420" y="424" width="120" height="56"/>
+    <rect x="800" y="416" width="150" height="64"/>
+    <polygon points="800,416 850,386 900,416"/>
+  </g>
+  <!-- city wall -->
+  <rect y="480" width="1000" height="22" fill="#0f0b06"/>
+  <!-- sea -->
+  <rect y="502" width="1000" height="198" fill="#123b44"/>
+  <rect y="502" width="1000" height="5" fill="#e8b25a" opacity="0.5"/>
+</svg>
